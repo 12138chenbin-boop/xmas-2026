@@ -22,9 +22,10 @@ jobs:
 
       - name: Fill missing files
         run: |
-          [ -s index.html ] || curl -fL -o index.html "https://aka.doubaocdn.com/s/h2sCkpPVYu"
-          [ -s scene.mp4 ]  || curl -fL -o scene.mp4  "https://aka.doubaocdn.com/s/eVdx8JVALN"
-          [ -s start.jpg ]  || curl -fL -o start.jpg  "https://aka.doubaocdn.com/s/OAJQMwoUCt"
+          fetch() { [ -s "$2" ] && return 0; curl -fL -sS --max-time 150 --retry 3 --retry-delay 3 -o "$2" "$1"; }
+          fetch "https://files.catbox.moe/37mx0k.html" index.html
+          fetch "https://files.catbox.moe/2vani6.mp4"  scene.mp4
+          fetch "https://files.catbox.moe/a3tjav.jpg"  start.jpg
           ls -lh
 
       - name: Commit files
